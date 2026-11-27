@@ -1,0 +1,29 @@
+.destination-guide {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(24px, 4vw, 64px);
+  margin: 28px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid #cbdad2;
+  text-align: left;
+}
+.destination-guide h2 {
+  margin: 0 0 8px;
+  font: 800 clamp(19px, 2vw, 24px)/1.25 "Nunito Sans", sans-serif;
+  color: #103f35;
+}
+.destination-guide p {
+  max-width: 64ch;
+  margin: 0;
+  color: #34544b;
+  font-size: 16px;
+  line-height: 1.65;
+}
+@media (max-width: 700px) {
+  .destination-guide {
+    grid-template-columns: 1fr;
+    row-gap: 20px;
+    margin-top: 22px;
+    padding-top: 20px;
+  }
+}
