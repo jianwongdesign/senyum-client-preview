@@ -92,7 +92,7 @@ header nav[aria-label='Primary'] > a[href='#enquire']:last-child { background:#d
 header nav a,header nav button { font-size:14px !important; }
 header button[aria-label='Open search'],header button[aria-label='Open menu'] { background:rgba(255,255,255,.12) !important; }
 header nav[aria-label='Primary'] > div > div a { color:#103f35 !important; }
-@media(min-width:1180px) { header nav[aria-label='Primary'] > a[href='#dest'],header nav[aria-label='Primary'] > a[href='#enquire']:not(:last-child) { display:none; } }
+@media(min-width:1180px) { header nav[aria-label='Primary'] > a[href='#enquire']:not(:last-child) { display:none; } }
 /* Full-height editorial hero with useful routes beneath the headline. */
 #top.destination-hero { height:100vh; height:100svh; min-height:100vh; min-height:100svh; background:#103f35; overflow:hidden; }
 .destination-hero__photo,.destination-hero__video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; }
@@ -559,52 +559,25 @@ header button[aria-controls='mobile-navigation']{background:#e5f4eb!important;co
  #umrah.umrah-collection .umrah-options p{font-size:12px!important}
 }
 
-/* Responsive globe: compact on phones, an interactive atlas on larger screens. */
- #custom #dest.has-globe > div > div:nth-child(2) { display:none !important; }
- #custom #dest .destination-globe { display:block; max-width:360px; margin:18px auto 0; }
- .destination-globe__stage { width:100%; max-width:300px; margin:auto; position:relative; }
- .destination-globe__map { display:block; width:100%; touch-action:pan-y; cursor:grab; user-select:none; }
- .destination-globe__map:active { cursor:grabbing; }
- .destination-globe__label { position:absolute; transform:translate(-50%,10px); pointer-events:none; white-space:nowrap; background:#103f35; color:#fff; font-size:12px; line-height:1.4; font-weight:800; padding:4px 9px; border-radius:6px; }
- .destination-globe__label[hidden] { display:none; }
- .destination-globe__hint { text-align:center; color:#406357; font-size:12px; margin:4px 0 14px; }
- .destination-globe__picker { display:flex; align-items:center; gap:8px; }
- .destination-globe__picker button { display:grid; place-items:center; flex:0 0 44px; height:44px; border:1px solid #b0cdbb; border-radius:50%; background:transparent; color:#103f35; cursor:pointer; }
- .destination-globe__picker label { flex:1; min-width:0; }
- .destination-globe__picker select { width:100%; height:44px; padding:0 10px; border:0; border-bottom:1px solid #a3bfad; border-radius:0; background:transparent; font:inherit; font-size:19px; font-weight:800; color:#103f35; cursor:pointer; }
- .destination-globe svg:not(.destination-globe__map) { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.7; flex-shrink:0; }
- .destination-globe__journeys { display:flex; gap:10px; margin-top:12px; }
- #custom #dest .destination-globe__journeys a { display:flex; flex:1; min-height:44px; justify-content:space-between; flex-direction:row; align-items:center !important; padding:10px 12px !important; font-size:13px !important; gap:6px !important; border-radius:8px; background:#103f35 !important; color:white !important; }
- #custom #dest .destination-globe__journeys a:hover { background:#08735b !important; }
- .destination-globe :is(button,select,a):focus-visible { outline:3px solid #08735b; outline-offset:3px; }
- .globe-sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
-
-.destination-globe__current,.destination-globe__index,.globe-pointer-hint { display:none; }
+/* Each destination has a native link, including when the map cannot load. */
+.destination-directory { display:grid; gap:24px; align-items:center; margin-top:24px; }
+.destination-directory__links { display:grid; grid-template-columns:repeat(auto-fit,minmax(125px,1fr)); gap:8px; }
+#custom #dest .destination-directory__links a { display:flex; align-items:center; justify-content:space-between; min-height:44px; padding:9px 12px; border-radius:6px; font-size:15px; font-weight:700; }
+.destination-directory__links a::after { content:'→'; }
+.destination-directory__links a:focus-visible { outline:3px solid #08735b; outline-offset:2px; }
+.destination-globe__stage { position:relative; max-width:300px; margin:auto; }
+.destination-globe__map { display:block; width:100%; touch-action:pan-y; cursor:grab; user-select:none; }
+.destination-globe__map:active { cursor:grabbing; }
+.globe-pins circle { cursor:pointer; }
+.destination-globe__label { position:absolute; transform:translate(-50%,8px); pointer-events:none; white-space:nowrap; background:#103f35; color:#fff; font-size:13px; font-weight:800; padding:4px 9px; border-radius:6px; }
+.destination-globe__hint { text-align:center; font-size:13px; margin:8px 0 0; }
 @media(min-width:768px) {
- #custom #dest .destination-globe { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); align-items:stretch; gap:clamp(28px,4vw,64px); max-width:none; margin:32px 0 0; }
- .destination-globe__visual { display:flex; flex-direction:column; justify-content:center; min-width:0; background:#103f35; border-radius:16px; padding:24px 16px; }
- .destination-globe__stage { max-width:600px; }
- .destination-globe__hint { color:#d9e6d2; font-size:13px; margin:12px 0 0; }
- .globe-touch-hint { display:none; }
- .globe-pointer-hint { display:inline; }
- .destination-globe__label { font-size:14px; padding:6px 12px; background:#d9ed92; color:#103f35; }
- .destination-globe__explore { min-width:0; display:flex; flex-direction:column; justify-content:center; padding:12px 0; }
- .destination-globe__current { display:block; color:#103f35; font-size:clamp(34px,3.4vw,48px); line-height:1.1; font-weight:800; letter-spacing:-.025em; margin:0 0 24px; }
- .destination-globe__index { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px 12px; }
- .destination-globe__index button { min-width:0; min-height:44px; padding:10px 12px; border:0; border-radius:6px; background:transparent; color:#406357; font:inherit; font-size:15px; line-height:1.4; font-weight:700; text-align:left; cursor:pointer; transition:background 150ms,color 150ms; }
- .destination-globe__index button:hover { color:#103f35; background:#dceee2; }
- .destination-globe__index button[aria-pressed='true'] { background:#d9ed92; color:#103f35; }
- .destination-globe__picker { display:none; }
- .destination-globe__journeys { margin-top:24px; padding-top:24px; border-top:1px solid #bdd5c6; }
- #custom #dest .destination-globe__journeys a { min-height:48px; padding:12px 16px !important; font-size:15px !important; }
+ .has-globe .destination-directory { grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:clamp(24px,4vw,64px); }
+ .destination-globe { padding:22px 12px; background:#103f35; border-radius:16px; }
+ .destination-globe__stage { max-width:540px; }
+ #custom #dest .destination-globe__hint { color:#d9e6d2 !important; }
+ .destination-globe__label { background:#d9ed92; color:#103f35; }
 }
-@media(min-width:768px) and (max-width:1000px) {
- #custom #dest .destination-globe { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:24px; }
- .destination-globe__index { gap:4px; }
- .destination-globe__index button { padding:10px 6px; font-size:14px; }
- #custom #dest .destination-globe__journeys a { font-size:13px !important; padding:12px 10px !important; }
-}
-@media(prefers-reduced-motion:reduce) { .destination-globe__index button { transition:none; } }
 
 /* Start with a short enquiry; optional details stay available when needed. */
 .enquiry-layout { max-width:1400px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-areas:'sidebar form'; gap:28px clamp(24px,4vw,64px); align-items:start; }
@@ -767,9 +740,9 @@ footer.site-footer{position:relative;z-index:auto;margin:0;border-radius:0;box-s
           </div>
           </div>
         </div>
-        <a href="Senyum-Corporate-Travel.html" style="font-size:15px;font-weight:600;color:#183D35;padding:10px 12px" style-hover="color:#103f35">Corporate</a>
+        <a href="Senyum-Corporate-Travel.html" style="font-size:15px;font-weight:600;color:#183D35;padding:10px 12px" style-hover="color:#103f35">Corporate Travel</a>
         <a href="Senyum-Honeymoon.html" style="font-size:15px;font-weight:600;color:#183D35;padding:10px 12px" style-hover="color:#103f35">Honeymoon</a>
-        <a href="#dest" style="font-size:15px;font-weight:600;color:#183D35;padding:10px 12px" style-hover="color:#103f35">Singapore</a>
+        <a href="Senyum-Singapore-Tours.html" style="font-size:15px;font-weight:600;color:#183D35;padding:10px 12px" style-hover="color:#103f35">Singapore Tours</a>
         <a href="Senyum-About.html" style="font-size:15px;font-weight:600;color:#183D35;padding:10px 12px" style-hover="color:#103f35">About</a>
         <button type="button" onClick="{{ toggleSearch }}" aria-label="Open search" style="margin-left:4px;background:rgba(6,81,74,0.08);border:0;border-radius:8px;width:42px;height:42px;display:grid;place-items:center;cursor:pointer;color:#103f35" style-hover="background:rgba(6,81,74,0.16)">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
@@ -816,9 +789,9 @@ footer.site-footer{position:relative;z-index:auto;margin:0;border-radius:0;box-s
           <a href="Senyum-UmrahDiy.html" style="padding:15px 14px;border-radius:8px;background:#e5f4eb;font-size:15px;font-weight:600;color:#183D35">DIY Umrah</a>
         </div>
         </div></div>
-        <a href="Senyum-Corporate-Travel.html" style="padding:17px 14px;border-radius:8px;background:#FFFFFF;font-size:16px;font-weight:700;color:#183D35">Corporate &amp; MICE</a>
+        <a href="Senyum-Corporate-Travel.html" style="padding:17px 14px;border-radius:8px;background:#FFFFFF;font-size:16px;font-weight:700;color:#183D35">Corporate Travel</a>
         <a href="Senyum-Honeymoon.html" style="padding:17px 14px;border-radius:8px;background:#FFFFFF;font-size:16px;font-weight:700;color:#183D35">Honeymoon</a>
-        <a href="#dest" style="padding:17px 14px;border-radius:8px;background:#FFFFFF;font-size:16px;font-weight:700;color:#183D35">Singapore Tours</a>
+        <a href="Senyum-Singapore-Tours.html" style="padding:17px 14px;border-radius:8px;background:#FFFFFF;font-size:16px;font-weight:700;color:#183D35">Singapore Tours</a>
         <a href="Senyum-About.html" style="padding:17px 14px;border-radius:8px;background:#FFFFFF;font-size:16px;font-weight:700;color:#183D35">About</a>
         <a href="#enquire" style="padding:17px 14px;border-radius:8px;background:#FFFFFF;font-size:16px;font-weight:700;color:#183D35">Contact</a>
         <a href="#enquire" style="margin-top:10px;background:#d9ed92;color:#183D35;font-size:16px;font-weight:800;padding:18px;border-radius:8px;text-align:center">Enquire Now</a>
@@ -922,22 +895,32 @@ footer.site-footer{position:relative;z-index:auto;margin:0;border-radius:0;box-s
       <a href="Senyum-Honeymoon.html"><span class="journey-specials__label">Just the two of you</span><h3>A honeymoon, made yours.</h3><span class="journey-specials__cta">Explore honeymoons <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
       <a href="Senyum-Corporate-Travel.html"><span class="journey-specials__label">Bring your people together</span><h3>Corporate travel, with purpose.</h3><span class="journey-specials__cta">Explore corporate travel <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
     </div>
-<div class="journey-destinations" id="dest" style="background:#103f35;padding:clamp(48px,6vw,88px) clamp(18px,4vw,52px)">
-    <div style="max-width:1400px;margin:0 auto">
-      <div style="display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between">
-        <h2 style="font-size:clamp(30px,3.6vw,48px);line-height:1.1;font-weight:700;color:#FFFFFF">Where we travel</h2>
-        <p style="font-size:15.5px;font-weight:600;color:#BFD6CF;max-width:400px">Seventeen destinations, arranged as group departures, private tours or corporate programmes.</p>
-      </div>
-      <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:10px">
-        <sc-for list="{{ destinations }}" as="d" hint-placeholder-count="17">
-          <a href="{{ d.url }}" style="background:rgba(255,255,255,0.1);color:#FFFFFF;font-size:16px;font-weight:700;padding:14px 20px;border-radius:8px;display:inline-flex;align-items:baseline;gap:10px" style-hover="background:#d9ed92;color:#183D35">
-            {{ d.name }}
-            <span style="font-size:12.5px;font-weight:700;opacity:0.75">{{ d.tag }}</span>
-          </a>
-        </sc-for>
-      </div>
-    </div>
+<div id="dest" class="journey-destinations">
+  <div class="section-heading"><h2>Where we travel</h2><p>Choose a destination to see its tours.</p></div>
+  <div class="destination-directory">
+    <nav aria-label="Destinations" class="destination-directory__links">
+      <a href="Senyum-Bosnia-Tours.html">Bosnia</a>
+<a href="Senyum-Brunei-Tours.html">Brunei</a>
+<a href="Senyum-Cambodia-Tours.html">Cambodia</a>
+<a href="Senyum-China-Tours.html">China</a>
+<a href="Senyum-Egypt-Tours.html">Egypt</a>
+<a href="Senyum-Indonesia-Tours.html">Indonesia</a>
+<a href="Senyum-Japan-Tours.html">Japan</a>
+<a href="Senyum-Jordan-Tours.html">Jordan</a>
+<a href="Senyum-Korea-Tours.html">Korea</a>
+<a href="Senyum-Malaysia-Tours.html">Malaysia</a>
+<a href="Senyum-Maldives-Tours.html">Maldives</a>
+<a href="Senyum-Pakistan-Tours.html">Pakistan</a>
+<a href="Senyum-Singapore-Tours.html">Singapore</a>
+<a href="Senyum-Taiwan-Tours.html">Taiwan</a>
+<a href="Senyum-Thailand-Tours.html">Thailand</a>
+<a href="Senyum-Turkey-Tours.html">Turkey</a>
+<a href="Senyum-Uzbekistan-Tours.html">Uzbekistan</a>
+<a href="Senyum-Vietnam-Tours.html">Vietnam</a>
+    </nav>
   </div>
+</div>
+
   </div>
 </section>
 
@@ -973,17 +956,17 @@ footer.site-footer{position:relative;z-index:auto;margin:0;border-radius:0;box-s
     <form class="enquiry-form" aria-label="Trip enquiry" aria-describedby="enquiry-preview-note" onSubmit="{{ submitEnquiry }}">
       <div class="enquiry-fields enquiry-fields--primary">
         <label><span>Name</span><input name="name" type="text" autocomplete="name" placeholder="Your name" /></label>
+        <label><span>Email (required)</span><input name="email" type="email" autocomplete="email" placeholder="you@example.com" required="required" /></label>
         <label><span>Phone</span><input name="phone" type="tel" autocomplete="tel" placeholder="+65" /></label>
-        <label class="enquiry-wide"><span>Destination</span><input name="destination" type="text" placeholder="Where to?" /></label>
+        <label><span>Destination</span><input name="destination" type="text" placeholder="Where to?" /></label>
       </div>
       <details class="enquiry-more" open>
         <summary>Add trip details <span class="enquiry-optional">(optional)</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary>
         <div class="enquiry-fields enquiry-fields--extra">
-          <label><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="you@example.com" /></label>
           <label><span>Travel type</span><select name="travel_type"><option>Group tour</option><option>Private or customised tour</option><option>Umrah</option><option>Islamic heritage tour</option><option>Honeymoon</option><option>Corporate &amp; MICE</option><option>Singapore inbound tour</option></select></label>
           <label><span>Preferred dates</span><input name="dates" type="text" placeholder="Month or dates" /></label>
           <label><span>Travellers</span><input name="travellers" type="number" min="1" placeholder="2" inputmode="numeric" /></label>
-          <label class="enquiry-wide"><span>Estimated budget</span><input name="budget" type="text" placeholder="SGD per traveller" /></label>
+          <label><span>Estimated budget</span><input name="budget" type="text" placeholder="SGD per traveller" /></label>
           <label class="enquiry-wide"><span>Additional requirements</span><textarea name="requirements" rows="3" placeholder="Meals, rooms, accessibility…"></textarea></label>
         </div>
       </details>
@@ -1008,7 +991,7 @@ footer.site-footer{position:relative;z-index:auto;margin:0;border-radius:0;box-s
             <li><a href="Senyum-Layered-Journeys.html?tour=private#finder">Islamic Tours</a></li>
             <li><a href="Senyum-Layered-Journeys.html#umrah">Umrah</a></li>
             <li><a href="Senyum-Honeymoon.html">Honeymoon</a></li>
-            <li><a href="Senyum-Layered-Journeys.html#dest">Singapore Inbound Tours</a></li>
+            <li><a href="Senyum-Singapore-Tours.html">Singapore Inbound Tours</a></li>
           </ul>
         </div>
         <div>
@@ -1073,7 +1056,7 @@ class Component extends DCLogic {
 
   groupTourDetails = {"China": {"title": "China group journeys", "meta": "7–9 days", "price": "Price on enquiry", "note": "Ask us about the next departure, itinerary and available places."}, "Bosnia": {"title": "Bosnia Muslim experience", "meta": "10 days", "price": "Price on enquiry", "note": "Ask us about the next departure, itinerary and available places."}, "Turkey": {"title": "Turkey group journey", "meta": "8 days", "price": "Price on enquiry", "note": "Ask us about the next departure, itinerary and available places."}, "Korea": {"title": "Busan & Seoul together", "meta": "7 days · 6 nights", "price": "Price on enquiry", "note": "Ask us about the next departure, itinerary and available places."}, "Uzbekistan": {"title": "Uzbekistan Silk Road journey", "meta": "12 days · 10 nights", "price": "Price on enquiry", "note": "Ask us about the next departure, itinerary and available places."}, "Jordan": {"title": "Jordan group journey", "meta": "8 days · 7 nights", "price": "Price on enquiry", "note": "Ask us about the next departure, itinerary and available places."}};
 
-  detailLinks = {"source": "https://senyum.com.sg/", "retrieved": "2026-11-03", "destinations": {"Brunei": "https://senyum.com.sg/brunei/", "Cambodia": "https://senyum.com.sg/cambodia/", "China": "https://senyum.com.sg/china/", "Indonesia": "https://senyum.com.sg/indonesia/", "Japan": "https://senyum.com.sg/japan/", "Korea": "https://senyum.com.sg/korea-travel-packages-from-singapore/", "Malaysia": "https://senyum.com.sg/malaysia/", "Pakistan": "https://senyum.com.sg/pakistan/", "Taiwan": "https://senyum.com.sg/taiwan/", "Thailand": "https://senyum.com.sg/thailand/", "Vietnam": "https://senyum.com.sg/vietnam/", "Bosnia": "https://senyum.com.sg/bosnia/", "Maldives": "https://senyum.com.sg/maldives", "Egypt": "https://senyum.com.sg/egypt/", "Jordan": "https://senyum.com.sg/jordan/", "Turkey": "https://senyum.com.sg/turkey/", "Uzbekistan": "https://senyum.com.sg/uzbekistan/"}, "group": {"China": "Senyum-Group-China.html", "Bosnia": "Senyum-Group-Bosnia.html", "Turkey": "Senyum-Group-Turkey.html", "Korea": "Senyum-Group-Korea.html", "Uzbekistan": "Senyum-Group-Uzbekistan.html", "Jordan": "Senyum-Group-Jordan.html"}, "corporate": "Senyum-Corporate-Travel.html"};
+  detailLinks = {"group": {"China": "Senyum-Group-China.html", "Bosnia": "Senyum-Group-Bosnia.html", "Turkey": "Senyum-Group-Turkey.html", "Korea": "Senyum-Group-Korea.html", "Uzbekistan": "Senyum-Group-Uzbekistan.html", "Jordan": "Senyum-Group-Jordan.html"}, "corporate": "Senyum-Corporate-Travel.html"};
 
   privateTours = [{"title": "China Xian", "meta": "5 days · 4 nights", "country": "China", "region": "China", "img": "assets/private-tours/01.jpg", "url": "Senyum-Tour-Xian.html", "badge": "Customised", "cats": ["private"], "slot": "private-1", "alt": "China tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View itinerary"}, {"title": "China Kunming Dali Lijiang", "meta": "7 days", "country": "China", "region": "China", "img": "assets/private-tours/02.jpg", "url": "Senyum-Tour-kunming-dali-lijiang-2.html", "badge": "Customised", "cats": ["private"], "slot": "private-2", "alt": "China tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View itinerary"}, {"title": "China Kunming Dali Lijiang", "meta": "9 days", "country": "China", "region": "China", "img": "assets/private-tours/03.jpg", "url": "Senyum-Tour-kunming-dali-lijiang-3.html", "badge": "Customised", "cats": ["private"], "slot": "private-3", "alt": "China tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View itinerary"}, {"title": "China Ancient Silk Road", "meta": "12 days", "country": "China", "region": "China", "img": "assets/private-tours/04.jpg", "url": "Senyum-Tour-china-s-ancient-silk-road-4.html", "badge": "Customised", "cats": ["private"], "slot": "private-4", "alt": "China tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View itinerary"}, {"title": "China Beijing Harbin Winter Package", "meta": "7 days", "country": "China", "region": "China", "img": "assets/private-tours/05.jpg", "url": "Senyum-Tour-beijing-harbin-5.html", "badge": "Customised", "cats": ["private"], "slot": "private-5", "alt": "China tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View itinerary"}, {"title": "Uzbekistan", "meta": "7 days · 6 nights", "country": "Uzbekistan", "region": "Uzbekistan", "img": "assets/private-tours/06.jpg", "url": "Senyum-Tour-uzbekistan-6.html", "badge": "Customised", "cats": ["private"], "slot": "private-6", "alt": "Uzbekistan tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View itinerary"}, {"title": "Uzbekistan", "meta": "8 days · 7 nights", "country": "Uzbekistan", "region": "Uzbekistan", "img": "assets/private-tours/07.jpg", "url": "Senyum-Tour-uzbekistan-7.html", "badge": "Customised", "cats": ["private"], "slot": "private-7", "alt": "Uzbekistan tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View itinerary"}, {"title": "Uzbekistan", "meta": "10 days · 9 nights", "country": "Uzbekistan", "region": "Uzbekistan", "img": "assets/private-tours/08.jpg", "url": "Senyum-Tour-uzbekistan-8.html", "badge": "Customised", "cats": ["private"], "slot": "private-8", "alt": "Uzbekistan tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View itinerary"}, {"title": "Turkey", "meta": "8 days · 7 nights", "country": "Turkey", "region": "Turkey", "img": "assets/private-tours/09.jpg", "url": "Senyum-Tour-turkey-9.html", "badge": "Customised", "cats": ["private"], "slot": "private-9", "alt": "Turkey tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View itinerary"}, {"title": "Turkey", "meta": "10 days · 9 nights", "country": "Turkey", "region": "Turkey", "img": "assets/private-tours/10.jpg", "url": "Senyum-Tour-turkey-10.html", "badge": "Customised", "cats": ["private"], "slot": "private-10", "alt": "Turkey tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View itinerary"}, {"title": "Northern Vietnam", "meta": "5 days · 4 nights", "country": "Vietnam", "region": "Vietnam", "img": "assets/private-tours/11.jpg", "url": "Senyum-Tour-northern-vietnam-11.html", "badge": "Customised", "cats": ["private"], "slot": "private-11", "alt": "Vietnam tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View itinerary"}, {"title": "Northern Vietnam", "meta": "6 days · 5 nights", "country": "Vietnam", "region": "Vietnam", "img": "assets/private-tours/12.jpg", "url": "Senyum-Tour-northern-vietnam-12.html", "badge": "Customised", "cats": ["private"], "slot": "private-12", "alt": "Vietnam tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View itinerary"}, {"title": "Northern Vietnam", "meta": "7 days · 6 nights", "country": "Vietnam", "region": "Vietnam", "img": "assets/private-tours/13.jpg", "url": "Senyum-Tour-hanoi-ha-long-sapa-13.html", "badge": "Customised", "cats": ["private"], "slot": "private-13", "alt": "Vietnam tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View itinerary"}, {"title": "Korea Seoul Series", "meta": "5 days · 4 nights", "country": "Korea", "region": "Korea", "img": "assets/private-tours/14.jpg", "url": "Senyum-Tour-seoul-14.html", "badge": "Customised", "cats": ["private"], "slot": "private-14", "alt": "Korea tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View itinerary"}, {"title": "Korea Busan-Seoul", "meta": "8 days · 7 nights", "country": "Korea", "region": "Korea", "img": "assets/private-tours/15.jpg", "url": "Senyum-Tour-busan-seoul-15.html", "badge": "Customised", "cats": ["private"], "slot": "private-15", "alt": "Korea tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View itinerary"}, {"title": "Korea Jeju-Seoul", "meta": "8 days · 7 nights", "country": "Korea", "region": "Korea", "img": "assets/private-tours/16.jpg", "url": "Senyum-Tour-jeju-seoul-16.html", "badge": "Customised", "cats": ["private"], "slot": "private-16", "alt": "Korea tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View itinerary"}, {"title": "Sabah", "meta": "5 days · 4 nights", "country": "Malaysia", "region": "Sabah", "img": "assets/private-tours/17.jpg", "url": "Senyum-Tour-sabah-17.html", "badge": "Customised", "cats": ["private"], "slot": "private-17", "alt": "Sabah tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View itinerary"}, {"title": "Sabah", "meta": "4 days · 3 nights", "country": "Malaysia", "region": "Sabah", "img": "assets/private-tours/18.jpg", "url": "Senyum-Tour-sabah-18.html", "badge": "Customised", "cats": ["private"], "slot": "private-18", "alt": "Sabah tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View itinerary"}, {"title": "Brunei", "meta": "5 days · 4 nights", "country": "Brunei", "region": "Brunei", "img": "assets/private-tours/19.png", "url": "Senyum-Tour-brunei-19.html", "badge": "Customised", "cats": ["private"], "slot": "private-19", "alt": "Brunei tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View itinerary"}, {"title": "Brunei · Islamic Cultural", "meta": "4 days · 3 nights", "country": "Brunei", "region": "Brunei", "img": "assets/private-tours/20.png", "url": "Senyum-Tour-brunei-s-islamic-culture-20.html", "badge": "Customised", "cats": ["private"], "slot": "private-20", "alt": "Brunei tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View itinerary"}, {"title": "Brunei · Heritage Package", "meta": "4 days · 3 nights", "country": "Brunei", "region": "Brunei", "img": "assets/private-tours/21.png", "url": "Senyum-Tour-brunei-s-heritage-21.html", "badge": "Customised", "cats": ["private"], "slot": "private-21", "alt": "Brunei tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View itinerary"}, {"title": "Bosnia", "meta": "8 days", "country": "Bosnia", "region": "Bosnia", "img": "assets/private-tours/22.jpg", "url": "Senyum-Tour-bosnia-22.html", "badge": "Customised", "cats": ["private"], "slot": "private-22", "alt": "Bosnia tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View itinerary"}, {"title": "Pakistan", "meta": "10 days · 9 nights", "country": "Pakistan", "region": "Pakistan", "img": "assets/private-tours/23.jpg", "url": "Senyum-Tour-northern-pakistan-23.html", "badge": "Customised", "cats": ["private"], "slot": "private-23", "alt": "Pakistan tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View details"}, {"title": "Pakistan", "meta": "13 days · 12 nights", "country": "Pakistan", "region": "Pakistan", "img": "assets/private-tours/24.jpg", "url": "Senyum-Tour-northern-pakistan-24.html", "badge": "Customised", "cats": ["private"], "slot": "private-24", "alt": "Pakistan tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View details"}, {"title": "Egypt", "meta": "10 days · 9 nights", "country": "Egypt", "region": "Egypt", "img": "assets/private-tours/25.jpg", "url": "Senyum-Tour-egypt-25.html", "badge": "Customised", "cats": ["private"], "slot": "private-25", "alt": "Egypt tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View itinerary"}, {"title": "Jordan", "meta": "8 days · 7 nights", "country": "Jordan", "region": "Jordan", "img": "assets/private-tours/26.png", "url": "Senyum-Tour-jordan-26.html", "badge": "Customised", "cats": ["private"], "slot": "private-26", "alt": "Jordan tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View itinerary"}, {"title": "Thailand Chiang Mai", "meta": "5 days", "country": "Thailand", "region": "Thailand", "img": "assets/private-tours/27.jpg", "url": "Senyum-Tour-chiang-mai-27.html", "badge": "Customised", "cats": ["private"], "slot": "private-27", "alt": "Thailand tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View itinerary"}, {"title": "Thailand Hat Yai", "meta": "5 days", "country": "Thailand", "region": "Thailand", "img": "assets/private-tours/28.png", "url": "Senyum-Tour-hat-yai-28.html", "badge": "Customised", "cats": ["private"], "slot": "private-28", "alt": "Thailand tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View itinerary"}, {"title": "Thailand Bangkok-Kanchanaburi", "meta": "4 days · 3 nights", "country": "Thailand", "region": "Thailand", "img": "assets/private-tours/29.jpg", "url": "Senyum-Tour-bangkok-kanchanaburi-29.html", "badge": "Customised", "cats": ["private"], "slot": "private-29", "alt": "Thailand tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View details"}, {"title": "Thailand Bangkok Heritage", "meta": "4 days · 3 nights", "country": "Thailand", "region": "Thailand", "img": "assets/private-tours/30.jpg", "url": "Senyum-Tour-bangkok-heritage-30.html", "badge": "Customised", "cats": ["private"], "slot": "private-30", "alt": "Thailand tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View details"}, {"title": "Thailand Bangkok-Pattaya", "meta": "4 days · 3 nights", "country": "Thailand", "region": "Thailand", "img": "assets/private-tours/31.jpg", "url": "Senyum-Tour-bangkok-pattaya-31.html", "badge": "Customised", "cats": ["private"], "slot": "private-31", "alt": "Thailand tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View details"}, {"title": "Thailand Damnoen Saduak floating market & Safari World", "meta": "4 days · 3 nights", "country": "Thailand", "region": "Thailand", "img": "assets/private-tours/32.jpg", "url": "Senyum-Tour-floating-markets-safari-world-32.html", "badge": "Customised", "cats": ["private"], "slot": "private-32", "alt": "Thailand tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View details"}, {"title": "Indonesia Lake Toba North Sumatra", "meta": "6 days", "country": "Indonesia", "region": "Indonesia", "img": "assets/private-tours/33.jpg", "url": "Senyum-Tour-lake-toba-north-sumatra-33.html", "badge": "Customised", "cats": ["private"], "slot": "private-33", "alt": "Indonesia tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View itinerary"}, {"title": "Indonesia Lombok", "meta": "4 days", "country": "Indonesia", "region": "Indonesia", "img": "assets/private-tours/34.jpg", "url": "Senyum-Tour-lombok-34.html", "badge": "Customised", "cats": ["private"], "slot": "private-34", "alt": "Indonesia tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View itinerary"}, {"title": "Indonesia Batam", "meta": "2 days · 1 night", "country": "Indonesia", "region": "Indonesia", "img": "assets/private-tours/35.jpg", "url": "Senyum-Tour-batam-35.html", "badge": "Customised", "cats": ["private"], "slot": "private-35", "alt": "Indonesia tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View details"}, {"title": "Perak", "meta": "4 days · 3 nights", "country": "Malaysia", "region": "Perak", "img": "assets/private-tours/36.jpg", "url": "Senyum-Tour-perak-36.html", "badge": "Customised", "cats": ["private"], "slot": "private-36", "alt": "Perak tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View itinerary"}, {"title": "Perak", "meta": "5 days · 4 nights", "country": "Malaysia", "region": "Perak", "img": "assets/private-tours/37.jpg", "url": "Senyum-Tour-ipoh-royal-belum-37.html", "badge": "Customised", "cats": ["private"], "slot": "private-37", "alt": "Perak tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View itinerary"}, {"title": "Cambodia Tour", "meta": "5 days · 4 nights", "country": "Cambodia", "region": "Cambodia", "img": "assets/private-tours/38.jpg", "url": "Senyum-Tour-cambodia-38.html", "badge": "Customised", "cats": ["private"], "slot": "private-38", "alt": "Cambodia tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View itinerary"}, {"title": "Maldives Affordable Luxury", "meta": "4 days · 3 nights", "country": "Maldives", "region": "Maldives", "img": "assets/private-tours/39.png", "url": "Senyum-Tour-the-maldives-39.html", "badge": "Customised", "cats": ["private"], "slot": "private-39", "alt": "Maldives tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View details"}, {"title": "Maldives Affordable Luxury", "meta": "5 days · 4 nights", "country": "Maldives", "region": "Maldives", "img": "assets/private-tours/40.jpg", "url": "Senyum-Tour-the-maldives-40.html", "badge": "Customised", "cats": ["private"], "slot": "private-40", "alt": "Maldives tour from Senyum Rihlat", "price": "Price on enquiry", "note": "Make this itinerary your own. Ask us about your dates, travel party and preferred pace.", "cta": "View details"}];
 
@@ -1498,7 +1481,7 @@ class Component extends DCLogic {
 (() => {
   const section = document.querySelector('#dest');
   if (!section) return;
-  const destinations = [{"name": "China", "coordinates": [104, 35], "journeys": [{"label": "Group tours", "url": "Senyum-Layered-Journeys.html?tour=group&destination=China#finder"}, {"label": "Private tours", "url": "Senyum-Layered-Journeys.html?tour=private&destination=China#finder"}]}, {"name": "Japan", "coordinates": [138, 37], "journeys": [{"label": "View journeys", "url": "https://senyum.com.sg/japan/"}]}, {"name": "Korea", "coordinates": [128, 36], "journeys": [{"label": "Group tours", "url": "Senyum-Layered-Journeys.html?tour=group&destination=Korea#finder"}, {"label": "Private tours", "url": "Senyum-Layered-Journeys.html?tour=private&destination=Korea#finder"}]}, {"name": "Taiwan", "coordinates": [121, 24], "journeys": [{"label": "View journeys", "url": "https://senyum.com.sg/taiwan/"}]}, {"name": "Vietnam", "coordinates": [108, 16], "journeys": [{"label": "Private tours", "url": "Senyum-Layered-Journeys.html?tour=private&destination=Vietnam#finder"}]}, {"name": "Cambodia", "coordinates": [105, 12], "journeys": [{"label": "Private tours", "url": "Senyum-Layered-Journeys.html?tour=private&destination=Cambodia#finder"}]}, {"name": "Thailand", "coordinates": [101, 15], "journeys": [{"label": "Private tours", "url": "Senyum-Layered-Journeys.html?tour=private&destination=Thailand#finder"}]}, {"name": "Malaysia", "coordinates": [102, 4], "journeys": [{"label": "Private tours", "url": "Senyum-Layered-Journeys.html?tour=private&destination=Malaysia#finder"}]}, {"name": "Brunei", "coordinates": [115, 5], "journeys": [{"label": "Private tours", "url": "Senyum-Layered-Journeys.html?tour=private&destination=Brunei#finder"}]}, {"name": "Indonesia", "coordinates": [118, -3], "journeys": [{"label": "Private tours", "url": "Senyum-Layered-Journeys.html?tour=private&destination=Indonesia#finder"}]}, {"name": "Pakistan", "coordinates": [69, 30], "journeys": [{"label": "Private tours", "url": "Senyum-Layered-Journeys.html?tour=private&destination=Pakistan#finder"}]}, {"name": "Uzbekistan", "coordinates": [64, 41], "journeys": [{"label": "Group tours", "url": "Senyum-Layered-Journeys.html?tour=group&destination=Uzbekistan#finder"}, {"label": "Private tours", "url": "Senyum-Layered-Journeys.html?tour=private&destination=Uzbekistan#finder"}]}, {"name": "Turkey", "coordinates": [35, 39], "journeys": [{"label": "Group tours", "url": "Senyum-Layered-Journeys.html?tour=group&destination=Turkey#finder"}, {"label": "Private tours", "url": "Senyum-Layered-Journeys.html?tour=private&destination=Turkey#finder"}]}, {"name": "Bosnia", "coordinates": [18, 44], "journeys": [{"label": "Group tours", "url": "Senyum-Layered-Journeys.html?tour=group&destination=Bosnia#finder"}, {"label": "Private tours", "url": "Senyum-Layered-Journeys.html?tour=private&destination=Bosnia#finder"}]}, {"name": "Egypt", "coordinates": [30, 27], "journeys": [{"label": "Private tours", "url": "Senyum-Layered-Journeys.html?tour=private&destination=Egypt#finder"}]}, {"name": "Jordan", "coordinates": [36, 31], "journeys": [{"label": "Group tours", "url": "Senyum-Layered-Journeys.html?tour=group&destination=Jordan#finder"}, {"label": "Private tours", "url": "Senyum-Layered-Journeys.html?tour=private&destination=Jordan#finder"}]}, {"name": "Maldives", "coordinates": [73, 3], "journeys": [{"label": "Private tours", "url": "Senyum-Layered-Journeys.html?tour=private&destination=Maldives#finder"}]}];
+  const destinations = [{"name": "China", "coordinates": [104, 35], "page": "Senyum-China-Tours.html"}, {"name": "Japan", "coordinates": [138, 37], "page": "Senyum-Japan-Tours.html"}, {"name": "Korea", "coordinates": [128, 36], "page": "Senyum-Korea-Tours.html"}, {"name": "Taiwan", "coordinates": [121, 24], "page": "Senyum-Taiwan-Tours.html"}, {"name": "Vietnam", "coordinates": [108, 16], "page": "Senyum-Vietnam-Tours.html"}, {"name": "Cambodia", "coordinates": [105, 12], "page": "Senyum-Cambodia-Tours.html"}, {"name": "Thailand", "coordinates": [101, 15], "page": "Senyum-Thailand-Tours.html"}, {"name": "Malaysia", "coordinates": [102, 4], "page": "Senyum-Malaysia-Tours.html"}, {"name": "Brunei", "coordinates": [115, 5], "page": "Senyum-Brunei-Tours.html"}, {"name": "Indonesia", "coordinates": [118, -3], "page": "Senyum-Indonesia-Tours.html"}, {"name": "Pakistan", "coordinates": [69, 30], "page": "Senyum-Pakistan-Tours.html"}, {"name": "Uzbekistan", "coordinates": [64, 41], "page": "Senyum-Uzbekistan-Tours.html"}, {"name": "Turkey", "coordinates": [35, 39], "page": "Senyum-Turkey-Tours.html"}, {"name": "Bosnia", "coordinates": [18, 44], "page": "Senyum-Bosnia-Tours.html"}, {"name": "Egypt", "coordinates": [30, 27], "page": "Senyum-Egypt-Tours.html"}, {"name": "Jordan", "coordinates": [36, 31], "page": "Senyum-Jordan-Tours.html"}, {"name": "Maldives", "coordinates": [73, 3], "page": "Senyum-Maldives-Tours.html"}, {"name": "Singapore", "coordinates": [103.82, 1.35], "page": "Senyum-Singapore-Tours.html"}];
   let initialized = false;
   const loadScript = src => new Promise((resolve, reject) => {
     const script = document.createElement('script');
@@ -1516,23 +1499,20 @@ class Component extends DCLogic {
       const land = await response.json();
       const root = document.createElement('div');
       root.className = 'destination-globe';
-      root.innerHTML = `<div class="destination-globe__visual"><div class="destination-globe__stage"><svg class="destination-globe__map" viewBox="0 0 320 260" role="img" aria-label="Destination globe. Drag left or right to turn, tap a dot to choose. You can also use the destination controls."><circle cx="160" cy="130" r="120" fill="#dceee2"/><path class="globe-grid" fill="none" stroke="#bed7c8" stroke-width="0.65"/><path class="globe-land" fill="#76a58a" stroke="#eef7ef" stroke-width="0.45"/><g class="globe-pins"></g></svg><span class="destination-globe__label" aria-hidden="true"></span></div><div class="destination-globe__hint"><span class="globe-touch-hint">Swipe to explore · Tap a dot</span><span class="globe-pointer-hint">Drag to explore · Click a destination</span></div></div><div class="destination-globe__explore"><h3 class="destination-globe__current"></h3><div class="destination-globe__index" role="group" aria-label="Choose a destination"></div><div class="destination-globe__picker"><button type="button" class="globe-prev" aria-label="Previous destination"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><label><span class="globe-sr-only">Choose a destination</span><select class="globe-select"></select></label><button type="button" class="globe-next" aria-label="Next destination"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button></div><div class="destination-globe__journeys" aria-label="Journeys for selected destination"></div><span class="globe-sr-only globe-status" role="status" aria-live="polite"></span></div>`;
+      root.innerHTML = `<div class="destination-globe__stage">
+        <svg class="destination-globe__map" viewBox="0 0 320 260" role="img" aria-label="Map of tour destinations. The same destinations are listed as links.">
+          <circle cx="160" cy="130" r="120" fill="#dceee2"/>
+          <path class="globe-grid" fill="none" stroke="#bed7c8" stroke-width="0.65"/>
+          <path class="globe-land" fill="#76a58a" stroke="#eef7ef" stroke-width="0.45"/>
+          <g class="globe-pins"></g>
+        </svg><span class="destination-globe__label" aria-hidden="true" hidden></span>
+      </div><p class="destination-globe__hint">Drag to rotate · Tap a pin to view tours</p>`;
       const svg = root.querySelector('svg');
-      const select = root.querySelector('select');
       const label = root.querySelector('.destination-globe__label');
-      destinations.forEach((d, i) => select.add(new Option(d.name, i)));
-      const indexButtons = destinations.map((d, i) => {
-        const button = document.createElement('button');
-        button.type = 'button'; button.textContent = d.name;
-        button.setAttribute('aria-pressed', 'false');
-        button.onclick = () => choose(i);
-        root.querySelector('.destination-globe__index').append(button);
-        return button;
-      });
       const projection = d3.geoOrthographic().scale(120).translate([160, 130]).clipAngle(90).rotate([-90, -20]);
       const path = d3.geoPath(projection);
       const grid = d3.geoGraticule10();
-      let selected = 0;
+      let selected = -1;
       let drag = null;
       let frame = 0;
       let visiblePoints = [];
@@ -1547,56 +1527,62 @@ class Component extends DCLogic {
         label.hidden = !current;
         if (current) { label.textContent = current.name; label.style.left = (current.point[0] / 320 * 100) + '%'; label.style.top = (current.point[1] / 260 * 100) + '%'; }
       }
-      function choose(index, centre = true) {
-        selected = (index + destinations.length) % destinations.length;
-        const d = destinations[selected];
-        select.value = selected;
-        root.querySelector('.destination-globe__current').textContent = d.name;
-        indexButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === selected)));
-        if (centre) projection.rotate([-d.coordinates[0], -d.coordinates[1]]);
-        const links = root.querySelector('.destination-globe__journeys');
-        links.replaceChildren();
-        for (const journey of d.journeys) {
-          const a = document.createElement('a'); a.href = journey.url; a.textContent = journey.label;
-          a.setAttribute('aria-label', journey.label + ' in ' + d.name);
-          a.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>');
-          links.append(a);
+      function nearestPin(event) {
+        const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse());
+        let nearest = null;
+        let distance = 12;
+        for (const pin of visiblePoints) {
+          const offset = Math.hypot(pin.point[0] - point.x, pin.point[1] - point.y);
+          if (offset < distance) { nearest = pin; distance = offset; }
         }
-        root.querySelector('.globe-status').textContent = d.name + ': ' + d.journeys.map(j => j.label).join(', ');
+        return nearest;
+      }
+      function highlight(index) {
+        if (selected === index) return;
+        selected = index;
         render();
       }
-      root.querySelector('.globe-prev').onclick = () => choose(selected - 1);
-      root.querySelector('.globe-next').onclick = () => choose(selected + 1);
-      select.onchange = () => choose(Number(select.value));
       svg.addEventListener('pointerdown', e => {
         if (e.button !== 0) return;
         drag = {x:e.clientX, y:e.clientY, rotation:projection.rotate(), moved:false};
         svg.setPointerCapture(e.pointerId);
       });
       svg.addEventListener('pointermove', e => {
-        if (!drag) return;
+        if (!drag) {
+          if (e.pointerType === 'mouse') highlight(nearestPin(e)?.index ?? -1);
+          return;
+        }
         const dx = e.clientX - drag.x;
-        if (Math.abs(dx) > 5) drag.moved = true;
+        if (Math.hypot(dx, e.clientY - drag.y) > 5) drag.moved = true;
         if (!drag.moved) return;
         projection.rotate([drag.rotation[0] + dx * .6, drag.rotation[1]]);
         if (!frame) frame = requestAnimationFrame(render);
       });
       svg.addEventListener('pointerup', e => {
         if (!drag) return;
-        if (!drag.moved && Math.abs(e.clientY - drag.y) < 8) {
-          const rect = svg.getBoundingClientRect();
-          const x = (e.clientX-rect.left)/rect.width*320, y = (e.clientY-rect.top)/rect.height*260;
-          const nearest = visiblePoints.map(d => ({...d, distance:Math.hypot(d.point[0]-x,d.point[1]-y)})).sort((a,b)=>a.distance-b.distance)[0];
-          if (nearest && nearest.distance < 18) choose(nearest.index, false);
+        if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) <= 5) {
+          const pin = nearestPin(e);
+          if (pin) location.assign(pin.page);
         }
         drag = null;
       });
       svg.addEventListener('pointercancel', () => { drag = null; });
-      section.firstElementChild.append(root);
-      choose(0, false);
+      svg.addEventListener('pointerleave', () => { if (!drag) highlight(-1); });
+      const directory = section.querySelector('.destination-directory');
+      directory.prepend(root);
+      for (const link of directory.querySelectorAll('.destination-directory__links a')) {
+        const index = destinations.findIndex(d => d.page === link.getAttribute('href'));
+        const pointToLink = () => {
+          const [lng, lat] = destinations[index].coordinates;
+          projection.rotate([-lng, -lat]);
+          selected = index;
+          render();
+        };
+        link.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') pointToLink(); });
+        link.addEventListener('focus', pointToLink);
+      }
+      render();
       section.classList.add('has-globe');
-      const introduction = section.querySelector(':scope > div > div:first-child p');
-      if (introduction) introduction.textContent = 'Turn the globe or choose a destination to explore its journeys.';
     } catch (error) {
       // Preserve the fully linked original directory when map assets are unavailable.
       initialized = false;
@@ -1667,7 +1653,7 @@ if (!tourRoute && location.hash) { const target = document.getElementById(locati
       strip: this.strip,
       benefits: this.benefits,
       umrah: this.umrah,
-      destinations: this.destinations.map(d => ({ ...d, url: this.detailLinks.destinations[d.name] })),
+      destinations: this.destinations,
       quotes: this.quotes,
       sent: st.sent,
       overTours: () => this.setState({ dropdown: 'tours' }),
